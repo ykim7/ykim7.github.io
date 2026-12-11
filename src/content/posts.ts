@@ -15,7 +15,7 @@ export const posts: Post[] = [
         date: "2026-12-11",
         excerpt: "The first post on this blog.",
         body: [
-            "This is a placeholder post to show how the blog works.",
+            "Hello Folks",
             "Replace it with your own writing.",
         ],
     },

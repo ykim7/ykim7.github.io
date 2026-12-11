@@ -1,7 +1,3 @@
-import { NavLink } from "react-router-dom";
-
-const baseLink = "text-muted-foreground hover:text-foreground transition-colors";
-
 const projects = [
     {
         name: "TBC Student Manager",
@@ -50,7 +46,7 @@ export default function Home() {
                     {projects.map((project) => (
                         <article
                             key={project.name}
-                            className="border border-border rounded-lg p-6"
+                            className="border border-border rounded-lg p-6 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
                         >
                             <div className="flex items-center justify-between gap-4">
                                 <h3 className="font-medium">{project.name}</h3>
@@ -86,33 +82,6 @@ export default function Home() {
                     ))}
                 </div>
             </section>
-
-            <nav className="flex flex-wrap items-center gap-6">
-                <NavLink
-                    to="/about"
-                    className={({ isActive }) =>
-                        isActive ? "text-foreground font-medium" : baseLink
-                    }
-                >
-                    About me
-                </NavLink>
-                <NavLink
-                    to="/resume"
-                    className={({ isActive }) =>
-                        isActive ? "text-foreground font-medium" : baseLink
-                    }
-                >
-                    Resume
-                </NavLink>
-                <NavLink
-                    to="/blog"
-                    className={({ isActive }) =>
-                        isActive ? "text-foreground font-medium" : baseLink
-                    }
-                >
-                    Blog
-                </NavLink>
-            </nav>
         </main>
     );
 }

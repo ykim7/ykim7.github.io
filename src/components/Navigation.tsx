@@ -1,6 +1,6 @@
 import { NavLink } from "react-router-dom";
 import { cn } from "../lib/utils";
-// import { ThemeToggle } from "./theme-toggle";
+import { ThemeToggle } from "./ThemeToggle";
 
 const navItems = [
     { to: "/", label: "Home" },
@@ -34,7 +34,7 @@ export function Navigation() {
                     ))}
                 </ul>
 
-                {/* <ThemeToggle /> */}
+                <ThemeToggle />
             </div>
         </nav>
     );
