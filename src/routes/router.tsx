@@ -5,9 +5,9 @@ import HomeLayout from "../layout/HomeLayout";
 
 import Home from "../pages/Home";
 import About from "../pages/About";
-// import Resume from "../pages/Resume";
-// import BlogList from "../pages/Blog/BlogList";
-// import BlogPost from "../pages/Blog/BlogPost";
+import Resume from "../pages/Resume";
+import BlogList from "../pages/Blog/BlogList";
+import BlogPost from "../pages/Blog/BlogPost";
 
 export const router = createBrowserRouter([
     {
@@ -19,9 +19,9 @@ export const router = createBrowserRouter([
         element: <RootLayout />,
         children: [
             { path: "/about", element: <About /> },
-            //   { path: "/resume", element: <Resume /> },
-            //   { path: "/blog", element: <BlogList /> },
-            //   { path: "/blog/:lang/:slug", element: <BlogPost /> },
+            { path: "/resume", element: <Resume /> },
+            { path: "/blog", element: <BlogList /> },
+            { path: "/blog/:lang/:slug", element: <BlogPost /> },
         ],
     },
 ]);
