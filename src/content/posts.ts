@@ -16,7 +16,6 @@ export const posts: Post[] = [
         excerpt: "The first post on this blog.",
         body: [
             "Hello Folks",
-            "Replace it with your own writing.",
         ],
     },
 ];
