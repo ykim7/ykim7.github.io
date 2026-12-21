@@ -8,6 +8,7 @@ import About from "../pages/About";
 import Resume from "../pages/Resume";
 import BlogList from "../pages/Blog/BlogList";
 import BlogPost from "../pages/Blog/BlogPost";
+import Study from "../pages/Study";
 
 export const router = createBrowserRouter([
     {
@@ -22,6 +23,7 @@ export const router = createBrowserRouter([
             { path: "/resume", element: <Resume /> },
             { path: "/blog", element: <BlogList /> },
             { path: "/blog/:lang/:slug", element: <BlogPost /> },
+            { path: "/study", element: <Study /> },
         ],
     },
 ]);
