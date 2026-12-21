@@ -49,16 +49,21 @@ function generateNote(problem, cwd) {
 async function publish(workspace) {
     const checkout = join(workspace, "site");
     git(workspace, "clone", "--single-branch", "--branch", "main", "--depth", "1", repository, checkout);
-    const { studyDayIndex, studySchedule } = await import(pathToFileURL(join(checkout, "src/content/study.ts")));
-    const dayIndex = studyDayIndex();
+    const { studyDay, studySchedule } = await import(pathToFileURL(join(checkout, "src/content/study.ts")));
+    const { date, index, weekend } = studyDay();
+    if (weekend) {
+        console.log("No study notes are published on weekends.");
+        return;
+    }
+
     const filename = join(checkout, notesPath);
     const notes = JSON.parse(readFileSync(filename, "utf8"));
     const isMissing = (problem) => problem && !Object.hasOwn(notes, problem.slug);
-    // Prepare today and tomorrow first. Catch up on one older note per run.
+    // Prepare today and the next scheduled weekday. Catch up on one older note per run.
+    const scheduledToday = studySchedule[index]?.date === date;
     const missing = [
-        studySchedule[dayIndex],
-        studySchedule[dayIndex + 1],
-        studySchedule.slice(0, Math.max(0, dayIndex)).find(isMissing),
+        ...studySchedule.slice(index, index + (scheduledToday ? 2 : 1)),
+        studySchedule.slice(0, index).find(isMissing),
     ].filter(isMissing);
 
     if (missing.length === 0) {

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { studyDayIndex, studySchedule, studyStartDate, type StudyNote } from "../content/study";
+import { studyDay, studySchedule, studyStartDate, type StudyNote } from "../content/study";
 import notes from "../content/studyNotes.json";
 import { studyPlanUrl } from "../content/topInterview150";
 
@@ -53,9 +53,10 @@ function NoteBody({ slug }: { slug: string }) {
 
 export default function Study() {
     const [category, setCategory] = useState("");
-    const dayIndex = studyDayIndex();
-    const today = studySchedule[dayIndex];
-    const pastProblems = studySchedule.slice(0, Math.max(0, dayIndex)).reverse();
+    const { date, index } = studyDay();
+    const nextProblem = studySchedule[index];
+    const today = nextProblem?.date === date ? nextProblem : undefined;
+    const pastProblems = studySchedule.slice(0, index).reverse();
     const categories = [...new Set(pastProblems.map((problem) => problem.category))].sort();
     const archive = category
         ? pastProblems.filter((problem) => problem.category === category)
@@ -66,12 +67,12 @@ export default function Study() {
             <header>
                 <h1 className="text-2xl font-semibold">LeetCode Study</h1>
                 <p className="mt-2 text-sm text-muted-foreground">
-                    One problem a day from{" "}
+                    One problem each weekday from{" "}
                     <a href={studyPlanUrl} className="underline">LeetCode’s Top Interview 150</a>.
                     Start with Easy, then move on to Medium and Hard. Within each difficulty,
                     take one problem from each category in the official order before starting the next round.
                 </p>
-                <p className="mt-2 text-xs text-muted-foreground">The daily problem changes at midnight Toronto time.</p>
+                <p className="mt-2 text-xs text-muted-foreground">New problems are posted Monday through Friday at midnight Toronto time.</p>
             </header>
 
             <section aria-labelledby="daily-problem">
@@ -92,7 +93,11 @@ export default function Study() {
                     </article>
                 ) : (
                     <p className="text-sm text-muted-foreground">
-                        {dayIndex < 0 ? `The study plan begins on ${studyStartDate}.` : "All 150 days have been published."}
+                        {date < studyStartDate
+                            ? `The study plan begins on ${studyStartDate}.`
+                            : nextProblem
+                                ? "No new problem this weekend. See you Monday!"
+                                : "All 150 problems have been published."}
                     </p>
                 )}
             </section>
