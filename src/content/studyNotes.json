@@ -1,6 +1,10 @@
 {
     "merge-sorted-array": {
-        "keywords": ["Two pointers", "Sorted arrays", "In-place merge"],
+        "keywords": [
+            "Two pointers",
+            "Sorted arrays",
+            "In-place merge"
+        ],
         "concept": "When the destination has spare room at the end, merge from right to left so that writing a value never overwrites an unread value.",
         "hints": [
             "Where is the largest remaining value in each sorted array?",
@@ -10,5 +14,21 @@
         "complexity": "O(m + n) time and O(1) extra space.",
         "pitfall": "Start the first read pointer at m − 1, not at the end of nums1. A zero in its first m positions is valid input, not an empty slot.",
         "reviewQuestion": "Why do leftover values from nums2 need to be copied while leftover values from nums1 can stay where they are?"
+    },
+    "valid-palindrome": {
+        "keywords": [
+            "two pointers",
+            "alphanumeric filtering",
+            "case-insensitive comparison"
+        ],
+        "concept": "When comparing a sequence from both ends, apply the filter as you move each pointer instead of building a filtered copy.",
+        "hints": [
+            "How can you compare the first and last relevant characters without creating a new string?",
+            "What should each pointer do when it lands on punctuation or a space, and how should you compare the characters once both pointers reach a letter or digit?"
+        ],
+        "solution": "Start one pointer at each end. While they have not met or crossed, skip non-alphanumeric characters on either side, stopping if the pointers meet. Otherwise, compare the two characters without regard to case. Return false on a mismatch; after a match, move both pointers inward. If the pointers meet or cross without a mismatch, return true.",
+        "complexity": "O(n) time and O(1) auxiliary space for a string of length n. Each pointer moves only inward, and classifying or lowercasing a single ASCII character takes constant time.",
+        "pitfall": "A string containing only punctuation or spaces is a palindrome after filtering. Check whether the pointers have met or crossed before comparing characters.",
+        "reviewQuestion": "Why can you return true once the pointers meet without checking the character between them?"
     }
 }
