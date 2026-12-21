@@ -1,10 +1,30 @@
+import { studyOrder } from "./topInterview150";
+
+export const studyStartDate = "2026-12-22";
+const start = Date.parse(studyStartDate);
+const dayInMilliseconds = 86_400_000;
+const studyCalendar = new Intl.DateTimeFormat("en", {
+    timeZone: "Asia/Seoul",
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+});
+
+export const studySchedule = studyOrder.map((problem, index) => ({
+    ...problem,
+    day: index + 1,
+    date: new Date(start + index * dayInMilliseconds).toISOString().slice(0, 10),
+}));
+
+export function studyDayIndex(now = new Date()) {
+    const parts = Object.fromEntries(
+        studyCalendar.formatToParts(now).map(({ type, value }) => [type, value]),
+    );
+    const today = Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day));
+    return (today - start) / dayInMilliseconds;
+}
+
 export type StudyNote = {
-    date: string;
-    number: number;
-    title: string;
-    difficulty: "Easy" | "Medium" | "Hard";
-    category: string;
-    url: string;
     keywords: string[];
     concept: string;
     hints: string[];
@@ -14,23 +34,17 @@ export type StudyNote = {
     reviewQuestion: string;
 };
 
-export const studyNotes: StudyNote[] = [
-    {
-        date: "2026-12-21",
-        number: 128,
-        title: "Longest Consecutive Sequence",
-        difficulty: "Medium",
-        category: "해시",
-        url: "https://leetcode.com/problems/longest-consecutive-sequence/",
-        keywords: ["해시 집합", "수열의 시작점", "평균 O(n)"],
-        concept: "연속 구간의 시작점에서만 길이를 세면 같은 구간을 반복해서 탐색하지 않아도 됩니다.",
+export const studyNotes: Partial<Record<string, StudyNote>> = {
+    "merge-sorted-array": {
+        keywords: ["Two pointers", "Sorted arrays", "In-place merge"],
+        concept: "When the destination has spare room at the end, merge from right to left so that writing a value never overwrites an unread value.",
         hints: [
-            "숫자가 배열 안에 있는지 빠르게 확인하려면 어떤 자료구조가 좋을까요?",
-            "숫자 x가 연속 구간의 첫 번째 숫자라면 x - 1은 집합에 있을까요?",
+            "Where is the largest remaining value in each sorted array?",
+            "Which end of the destination array can you fill without overwriting an unread value?",
         ],
-        solution: "배열을 집합으로 바꾼 뒤, x - 1이 없는 숫자 x에서만 시작합니다. x + 1, x + 2, …가 집합에 있는 동안 길이를 세고 가장 긴 값을 기록합니다.",
-        complexity: "시간 평균 O(n), 추가 공간 O(n)",
-        pitfall: "원본 배열 대신 집합을 순회하세요. 배열에 같은 시작점이 여러 번 나오면 같은 구간을 반복해서 셀 수 있습니다.",
-        reviewQuestion: "반복문 안에 연속 구간을 세는 반복문이 있는데도, 전체 시간 복잡도가 평균 O(n)인 이유는 무엇인가요?",
+        solution: "Start at the last valid element of each array and the last slot of nums1. Write the larger remaining value, then move its read pointer and the write pointer left. Once nums2 is exhausted, any unread values in nums1 are already in place.",
+        complexity: "O(m + n) time and O(1) extra space.",
+        pitfall: "Start the first read pointer at m − 1, not at the end of nums1. A zero in its first m positions is valid input, not an empty slot.",
+        reviewQuestion: "Why do leftover values from nums2 need to be copied while leftover values from nums1 can stay where they are?",
     },
-];
+};

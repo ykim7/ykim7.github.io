@@ -1,14 +1,17 @@
 import { useState } from "react";
-import { studyNotes, type StudyNote } from "../content/study";
+import { studyDayIndex, studyNotes, studySchedule, studyStartDate } from "../content/study";
+import { studyPlanUrl } from "../content/topInterview150";
 
-const notes = [...studyNotes].sort((a, b) => b.date.localeCompare(a.date));
-const categories = [...new Set(notes.map((note) => note.category))];
+function NoteBody({ slug }: { slug: string }) {
+    const note = studyNotes[slug];
+    if (!note) {
+        return <p className="text-sm text-muted-foreground">No study notes yet for this problem.</p>;
+    }
 
-function NoteBody({ note }: { note: StudyNote }) {
     return (
         <div className="space-y-5 text-sm leading-relaxed">
             <section>
-                <h3 className="font-semibold">핵심 키워드</h3>
+                <p className="font-semibold">Key Terms</p>
                 <ul className="mt-2 flex flex-wrap gap-2">
                     {note.keywords.map((keyword) => (
                         <li key={keyword} className="rounded-full bg-muted px-3 py-1">
@@ -19,26 +22,26 @@ function NoteBody({ note }: { note: StudyNote }) {
             </section>
 
             <section>
-                <h3 className="font-semibold">꼭 알아야 할 개념</h3>
+                <p className="font-semibold">Core Concept</p>
                 <p className="mt-1">{note.concept}</p>
             </section>
 
             {note.hints.map((hint, index) => (
                 <details key={hint} className="rounded-lg border border-border px-4 py-3">
-                    <summary className="cursor-pointer font-medium">힌트 {index + 1}</summary>
+                    <summary className="cursor-pointer font-medium">Hint {index + 1}</summary>
                     <p className="mt-2">{hint}</p>
                 </details>
             ))}
 
             <details className="rounded-lg border border-border px-4 py-3">
-                <summary className="cursor-pointer font-medium">풀이 요약</summary>
+                <summary className="cursor-pointer font-medium">Solution Overview</summary>
                 <p className="mt-2">{note.solution}</p>
-                <p className="mt-2"><strong>복잡도:</strong> {note.complexity}</p>
-                <p className="mt-2"><strong>주의할 점:</strong> {note.pitfall}</p>
+                <p className="mt-2"><strong>Complexity:</strong> {note.complexity}</p>
+                <p className="mt-2"><strong>Common Pitfall:</strong> {note.pitfall}</p>
             </details>
 
             <section className="rounded-lg bg-muted px-4 py-3">
-                <h3 className="font-semibold">복습 질문</h3>
+                <p className="font-semibold">Review Question</p>
                 <p className="mt-1">{note.reviewQuestion}</p>
             </section>
         </div>
@@ -47,81 +50,86 @@ function NoteBody({ note }: { note: StudyNote }) {
 
 export default function Study() {
     const [category, setCategory] = useState("");
-    const latest = notes[0];
-    const archive = category ? notes.filter((note) => note.category === category) : notes;
+    const dayIndex = studyDayIndex();
+    const today = studySchedule[dayIndex];
+    const pastProblems = studySchedule.slice(0, Math.max(0, dayIndex)).reverse();
+    const categories = [...new Set(pastProblems.map((problem) => problem.category))].sort();
+    const archive = category
+        ? pastProblems.filter((problem) => problem.category === category)
+        : pastProblems;
 
     return (
-        <div lang="ko" className="space-y-10">
+        <div className="space-y-10">
             <header>
-                <h1 className="text-2xl font-semibold">LeetCode 스터디</h1>
+                <h1 className="text-2xl font-semibold">LeetCode Study</h1>
                 <p className="mt-2 text-sm text-muted-foreground">
-                    하루 한 문제씩, 풀이에 쓰이는 알고리즘 패턴을 익힙니다.
+                    One problem a day from{" "}
+                    <a href={studyPlanUrl} className="underline">LeetCode’s Top Interview 150</a>.
+                    Start with Easy, then move on to Medium and Hard. Within each difficulty,
+                    take one problem from each category in the official order before starting the next round.
                 </p>
+                <p className="mt-2 text-xs text-muted-foreground">The daily problem changes at midnight Korea time.</p>
             </header>
 
             <section aria-labelledby="daily-problem">
-                <div className="mb-3 flex flex-wrap items-center gap-2">
-                    <h2 id="daily-problem" className="text-lg font-semibold">오늘의 문제</h2>
-                    <span className="rounded-full bg-muted px-2 py-1 text-xs text-muted-foreground">
-                        샘플 · Day 01
-                    </span>
-                </div>
-                {latest ? (
+                <h2 id="daily-problem" className="mb-3 text-lg font-semibold">Today’s Problem</h2>
+                {today ? (
                     <article className="space-y-5 rounded-xl border border-border p-5 sm:p-6">
                         <header>
                             <h3 className="text-xl font-semibold">
-                                <a href={latest.url} className="hover:underline">
-                                    <span lang="en">{latest.number}. {latest.title}</span>
-                                </a>
+                                <a href={today.url} className="hover:underline">{today.title}</a>
                             </h3>
                             <p className="mt-2 text-sm text-muted-foreground">
-                                <time dateTime={latest.date}>{latest.date}</time>
-                                {" · "}{latest.category}{" · "}{latest.difficulty}
+                                Day {today.day} of {studySchedule.length}
+                                {" · "}<time dateTime={today.date}>{today.date}</time>
+                                {" · "}{today.category}{" · "}{today.difficulty}
                             </p>
                         </header>
-                        <NoteBody note={latest} />
+                        <NoteBody slug={today.slug} />
                     </article>
                 ) : (
-                    <p className="text-sm text-muted-foreground">아직 등록된 문제가 없습니다.</p>
+                    <p className="text-sm text-muted-foreground">
+                        {dayIndex < 0 ? `The study plan begins on ${studyStartDate}.` : "All 150 days have been published."}
+                    </p>
                 )}
             </section>
 
             <section aria-labelledby="study-archive">
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-                    <h2 id="study-archive" className="text-lg font-semibold">날짜별 아카이브</h2>
-                    <label className="flex items-center gap-2 text-sm">
-                        카테고리
-                        <select
-                            value={category}
-                            onChange={(event) => setCategory(event.target.value)}
-                            className="rounded-md border border-border bg-background px-3 py-2"
-                        >
-                            <option value="">전체</option>
-                            {categories.map((name) => <option key={name}>{name}</option>)}
-                        </select>
-                    </label>
+                    <h2 id="study-archive" className="text-lg font-semibold">Problem Archive</h2>
+                    {categories.length > 0 && (
+                        <label className="flex items-center gap-2 text-sm">
+                            Category
+                            <select
+                                value={category}
+                                onChange={(event) => setCategory(event.target.value)}
+                                className="rounded-md border border-border bg-background px-3 py-2"
+                            >
+                                <option value="">All Categories</option>
+                                {categories.map((name) => <option key={name}>{name}</option>)}
+                            </select>
+                        </label>
+                    )}
                 </div>
                 {archive.length > 0 ? (
                     <ul className="divide-y divide-border rounded-xl border border-border">
-                        {archive.map((note) => (
-                            <li key={`${note.date}-${note.number}`}>
+                        {archive.map((problem) => (
+                            <li key={problem.slug}>
                                 <details className="px-4 py-3">
                                     <summary className="cursor-pointer text-sm font-medium">
-                                        <time dateTime={note.date}>{note.date}</time>
-                                        {" · "}
-                                        <span lang="en">{note.number}. {note.title}</span>
-                                        {" · "}{note.category}
+                                        <time dateTime={problem.date}>{problem.date}</time>
+                                        {" · "}{problem.title}{" · "}{problem.category}{" · "}{problem.difficulty}
                                     </summary>
                                     <div className="mt-4 space-y-4">
-                                        <a href={note.url} className="text-sm underline">LeetCode에서 문제 보기</a>
-                                        <NoteBody note={note} />
+                                        <a href={problem.url} className="text-sm underline">View on LeetCode</a>
+                                        <NoteBody slug={problem.slug} />
                                     </div>
                                 </details>
                             </li>
                         ))}
                     </ul>
                 ) : (
-                    <p className="text-sm text-muted-foreground">표시할 문제가 없습니다.</p>
+                    <p className="text-sm text-muted-foreground">Past problems will appear here.</p>
                 )}
             </section>
         </div>
