@@ -1,6 +1,9 @@
 import { useState } from "react";
-import { studyDayIndex, studyNotes, studySchedule, studyStartDate } from "../content/study";
+import { studyDayIndex, studySchedule, studyStartDate, type StudyNote } from "../content/study";
+import notes from "../content/studyNotes.json";
 import { studyPlanUrl } from "../content/topInterview150";
+
+const studyNotes: Partial<Record<string, StudyNote>> = notes;
 
 function NoteBody({ slug }: { slug: string }) {
     const note = studyNotes[slug];
@@ -68,7 +71,7 @@ export default function Study() {
                     Start with Easy, then move on to Medium and Hard. Within each difficulty,
                     take one problem from each category in the official order before starting the next round.
                 </p>
-                <p className="mt-2 text-xs text-muted-foreground">The daily problem changes at midnight Korea time.</p>
+                <p className="mt-2 text-xs text-muted-foreground">The daily problem changes at midnight Toronto time.</p>
             </header>
 
             <section aria-labelledby="daily-problem">
