@@ -30,5 +30,21 @@
         "complexity": "O(n) time and O(1) auxiliary space for a string of length n. Each pointer moves only inward, and classifying or lowercasing a single ASCII character takes constant time.",
         "pitfall": "A string containing only punctuation or spaces is a palindrome after filtering. Check whether the pointers have met or crossed before comparing characters.",
         "reviewQuestion": "Why can you return true once the pointers meet without checking the character between them?"
+    },
+    "ransom-note": {
+        "keywords": [
+            "hash map",
+            "character counts",
+            "inventory tracking"
+        ],
+        "concept": "When each item can be used only once, track how many copies remain instead of just whether the item exists.",
+        "hints": [
+            "What information about the magazine would tell you whether it can supply repeated letters?",
+            "After counting the magazine letters in a hash map, how can you update a count when the note uses a letter, and when should you stop?"
+        ],
+        "solution": "Count the magazine's letters in a hash map. Scan the note, decrementing the count for each letter you use. If a letter is missing or its count is already zero, return false. If you finish the note, return true.",
+        "complexity": "O(m + n) expected time, where m is the magazine length and n is the note length, assuming constant-time hash map operations on average. O(1) auxiliary space because the input uses only 26 lowercase English letters, so the map has at most 26 entries.",
+        "pitfall": "A set loses multiplicity: a magazine with one 'a' cannot supply a note with two 'a's.",
+        "reviewQuestion": "What does a letter's count in the map represent after you have processed part of the note?"
     }
 }
