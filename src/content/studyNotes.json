@@ -46,5 +46,21 @@
         "complexity": "O(m + n) expected time, where m is the magazine length and n is the note length, assuming constant-time hash map operations on average. O(1) auxiliary space because the input uses only 26 lowercase English letters, so the map has at most 26 entries.",
         "pitfall": "A set loses multiplicity: a magazine with one 'a' cannot supply a note with two 'a's.",
         "reviewQuestion": "What does a letter's count in the map represent after you have processed part of the note?"
+    },
+    "summary-ranges": {
+        "keywords": [
+            "sorted scan",
+            "consecutive runs",
+            "range endpoints"
+        ],
+        "concept": "When a sorted sequence can be grouped by a rule about neighboring values, track the current group's start and close the group as soon as that rule breaks.",
+        "hints": [
+            "What relationship between adjacent numbers tells you they belong to the same range?",
+            "If you remember where the current range started, when should you emit it, and how will you handle the range that reaches the end of the array?"
+        ],
+        "solution": "If the array is empty, return an empty result. Otherwise, remember the first value as the current range's start and scan adjacent pairs. Because the input is sorted and distinct, a pair extends the range exactly when the next value is one greater than the previous value. At a gap, emit the range from its start through the previous value, then start a new range at the next value. After the scan, emit the final range. Use \"a\" when both endpoints are equal and \"a->b\" otherwise.",
+        "complexity": "O(n) time and O(1) auxiliary space, excluding the returned list and its strings. This assumes fixed-width integers, so each comparison and endpoint conversion takes constant time.",
+        "pitfall": "If you emit ranges only when you see a gap, you will miss the final range, including the only range in a one-element input.",
+        "reviewQuestion": "Why does a gap between adjacent values prove that the current range cannot extend any farther?"
     }
 }
