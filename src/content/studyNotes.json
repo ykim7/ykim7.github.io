@@ -62,5 +62,21 @@
         "complexity": "O(n) time and O(1) auxiliary space, excluding the returned list and its strings. This assumes fixed-width integers, so each comparison and endpoint conversion takes constant time.",
         "pitfall": "If you emit ranges only when you see a gap, you will miss the final range, including the only range in a one-element input.",
         "reviewQuestion": "Why does a gap between adjacent values prove that the current range cannot extend any farther?"
+    },
+    "valid-parentheses": {
+        "keywords": [
+            "stack",
+            "bracket matching",
+            "nested pairs"
+        ],
+        "concept": "When the most recently opened item must close first, use a stack to track what is still open.",
+        "hints": [
+            "If several opening brackets are still unmatched, which one must the next closing bracket match?",
+            "How can you use the top of a stack to check each closing bracket, and what must be true of the stack when the scan ends?"
+        ],
+        "solution": "Scan left to right, pushing each opening bracket onto a stack. For each closing bracket, reject if the stack is empty or its top is not the matching opener; otherwise pop the top. Accept only if the stack is empty at the end.",
+        "complexity": "O(n) time and O(n) worst-case auxiliary space for n input characters. Bracket comparisons take constant time, and stack pushes and pops take amortized O(1) time.",
+        "pitfall": "A string like `(()` has no mismatched closing bracket, but it is invalid because an opener remains on the stack.",
+        "reviewQuestion": "Why must a closing bracket match the top of the stack rather than any opener in it?"
     }
 }
