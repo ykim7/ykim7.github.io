@@ -78,5 +78,21 @@
         "complexity": "O(n) time and O(n) worst-case auxiliary space for n input characters. Bracket comparisons take constant time, and stack pushes and pops take amortized O(1) time.",
         "pitfall": "A string like `(()` has no mismatched closing bracket, but it is invalid because an opener remains on the stack.",
         "reviewQuestion": "Why must a closing bracket match the top of the stack rather than any opener in it?"
+    },
+    "linked-list-cycle": {
+        "keywords": [
+            "cycle detection",
+            "fast and slow pointers",
+            "node identity"
+        ],
+        "concept": "In a deterministic chain, two pointers moving at different speeds must eventually meet if both enter the same cycle.",
+        "hints": [
+            "How could two pointers moving at different speeds reveal a cycle without storing visited nodes?",
+            "If one pointer moves one step and the other moves two, how does their gap change once both are in the cycle, and what should you check before the faster pointer moves?"
+        ],
+        "solution": "Start both pointers at the head. While the fast pointer and its next node are non-null, advance the slow pointer one step and the fast pointer two steps. If they point to the same node after moving, return true. Inside a cycle, the fast pointer gains one position per iteration, so it must catch the slow pointer. If the fast pointer cannot take another two steps, return false.",
+        "complexity": "O(n) time and O(1) auxiliary space, where n is the number of distinct reachable nodes and following a next link takes constant time.",
+        "pitfall": "Compare node identities after advancing. Comparing before the first move would falsely report a cycle because both pointers start at the head.",
+        "reviewQuestion": "Why does a one-node list whose next link points back to itself return true after the first iteration?"
     }
 }
