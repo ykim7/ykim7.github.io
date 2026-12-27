@@ -94,5 +94,21 @@
         "complexity": "O(n) time and O(1) auxiliary space, where n is the number of distinct reachable nodes and following a next link takes constant time.",
         "pitfall": "Compare node identities after advancing. Comparing before the first move would falsely report a cycle because both pointers start at the head.",
         "reviewQuestion": "Why does a one-node list whose next link points back to itself return true after the first iteration?"
+    },
+    "maximum-depth-of-binary-tree": {
+        "keywords": [
+            "binary tree",
+            "recursive DFS",
+            "subtree depth"
+        ],
+        "concept": "In a tree, you can solve a problem at each node by combining the answers from its child subtrees.",
+        "hints": [
+            "What depth should an empty subtree return?",
+            "If you know the depths of both child subtrees, how do you use the larger one to compute the depth at the current node?"
+        ],
+        "solution": "Return 0 for an empty subtree. For a nonempty subtree, recursively find the depths of its two children, then return 1 plus the larger depth. Applying this rule at the root gives the maximum depth in nodes.",
+        "complexity": "Time: O(n), where n is the number of nodes, since each node takes constant work apart from its recursive calls. Auxiliary space: O(h) for the recursion stack on a nonempty tree, where h is the tree height in nodes; the empty case uses O(1) space. The stack uses O(log n) space for a balanced tree and O(n) for a skewed tree.",
+        "pitfall": "Depth counts nodes, so a single-node tree has depth 1, while an empty tree has depth 0.",
+        "reviewQuestion": "Why does the recursion stack grow with the height of the tree rather than with the total number of nodes?"
     }
 }
