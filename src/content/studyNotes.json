@@ -110,5 +110,37 @@
         "complexity": "Time: O(n), where n is the number of nodes, since each node takes constant work apart from its recursive calls. Auxiliary space: O(h) for the recursion stack on a nonempty tree, where h is the tree height in nodes; the empty case uses O(1) space. The stack uses O(log n) space for a balanced tree and O(n) for a skewed tree.",
         "pitfall": "Depth counts nodes, so a single-node tree has depth 1, while an empty tree has depth 0.",
         "reviewQuestion": "Why does the recursion stack grow with the height of the tree rather than with the total number of nodes?"
+    },
+    "average-of-levels-in-binary-tree": {
+        "keywords": [
+            "breadth-first search",
+            "level boundaries",
+            "running sum"
+        ],
+        "concept": "In a breadth-first traversal, the queue size at the start of a level tells you how many nodes to process before moving to the next level.",
+        "hints": [
+            "Which traversal visits all nodes at one depth before visiting nodes at the next depth?",
+            "What queue size should you record before adding any children, and how can you use it to compute the current level’s average?"
+        ],
+        "solution": "Start with the root in a queue. At the start of each level, record the queue size. Remove exactly that many nodes, add their values to a running sum, and enqueue their children. Append the sum divided by the recorded size using floating-point division. Repeat until the queue is empty.",
+        "complexity": "O(n) time and O(w) auxiliary space, where n is the number of nodes and w is the maximum number of nodes at any depth. This assumes constant-time queue operations and arithmetic and excludes the output list.",
+        "pitfall": "Do not use the changing queue size to decide when the level ends: enqueuing children changes it before the current level is finished.",
+        "reviewQuestion": "Why does the queue contain exactly one level’s nodes at the start of each outer iteration?"
+    },
+    "minimum-absolute-difference-in-bst": {
+        "keywords": [
+            "inorder traversal",
+            "sorted order",
+            "adjacent differences"
+        ],
+        "concept": "In a sorted sequence, a minimum absolute difference always occurs between adjacent elements.",
+        "hints": [
+            "What order does an inorder traversal visit the values of a binary search tree?",
+            "If you remember only the most recently visited value, which difference can you check at each step?"
+        ],
+        "solution": "Traverse the BST recursively in inorder. Skip the comparison at the first node. At each later node, subtract the previous value from the current value, update the smallest difference, and remember the current value. The values arrive in sorted order, so a gap between nonadjacent values cannot be smaller than all the adjacent gaps it spans.",
+        "complexity": "O(n) time and O(h) auxiliary space for the recursion stack, where n is the number of nodes and h is the tree height. The stack uses O(log n) space for a balanced tree and O(n) for a skewed tree.",
+        "pitfall": "Do not initialize the previous value to zero: the first node has no predecessor, and comparing it with zero can create a false minimum.",
+        "reviewQuestion": "Why can you ignore pairs of values that are not adjacent in the inorder traversal?"
     }
 }
