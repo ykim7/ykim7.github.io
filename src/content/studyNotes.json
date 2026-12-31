@@ -142,5 +142,21 @@
         "complexity": "O(n) time and O(h) auxiliary space for the recursion stack, where n is the number of nodes and h is the tree height. The stack uses O(log n) space for a balanced tree and O(n) for a skewed tree.",
         "pitfall": "Do not initialize the previous value to zero: the first node has no predecessor, and comparing it with zero can create a false minimum.",
         "reviewQuestion": "Why can you ignore pairs of values that are not adjacent in the inorder traversal?"
+    },
+    "convert-sorted-array-to-binary-search-tree": {
+        "keywords": [
+            "height-balanced BST",
+            "midpoint selection",
+            "index-range recursion"
+        ],
+        "concept": "When building a balanced search tree from sorted data, the middle element preserves the search order and splits the remaining work into nearly equal parts.",
+        "hints": [
+            "Which element would leave nearly the same number of values on either side of the root?",
+            "After choosing the midpoint of an inclusive index range, what ranges should build the two subtrees, and when should a call return no node?"
+        ],
+        "solution": "Start with the full index range. For each nonempty range, make its midpoint the root and recursively build its left and right subtrees from the ranges strictly before and after that midpoint. An empty range returns no node. The sorted order puts smaller values on the left and larger values on the right, and splitting at the midpoint at every step keeps the tree height-balanced.",
+        "complexity": "O(n) time and O(log n) auxiliary space for the recursion stack. These bounds assume constant-time array indexing and node creation, passing index bounds without copying subarrays, and excluding the output tree from auxiliary space.",
+        "pitfall": "Exclude the midpoint from both recursive ranges. Otherwise, a one-element range can recurse on itself indefinitely.",
+        "reviewQuestion": "Why does choosing either of the two middle elements in an even-length range still produce a height-balanced subtree?"
     }
 }
