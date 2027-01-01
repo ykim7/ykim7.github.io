@@ -158,5 +158,21 @@
         "complexity": "O(n) time and O(log n) auxiliary space for the recursion stack. These bounds assume constant-time array indexing and node creation, passing index bounds without copying subarrays, and excluding the output tree from auxiliary space.",
         "pitfall": "Exclude the midpoint from both recursive ranges. Otherwise, a one-element range can recurse on itself indefinitely.",
         "reviewQuestion": "Why does choosing either of the two middle elements in an even-length range still produce a height-balanced subtree?"
+    },
+    "search-insert-position": {
+        "keywords": [
+            "binary search",
+            "lower bound",
+            "insertion index"
+        ],
+        "concept": "In a sorted array, binary search can find the boundary between values below a target and values at least as large, even when the target is absent.",
+        "hints": [
+            "Which boundary gives you both the target's index when it exists and its insertion index when it doesn't?",
+            "If the middle value is below the target, which indices can you discard? Otherwise, how can you keep the middle index as a candidate?"
+        ],
+        "solution": "Start with candidate positions from 0 through the array length, inclusive. While the bounds differ, inspect the midpoint rounded down. If its value is below the target, move the lower bound to one past the midpoint. Otherwise, move the upper bound to the midpoint. Return the position where the bounds meet.",
+        "complexity": "O(log n) time and O(1) auxiliary space for an iterative search on a sorted array of n elements with O(1) indexing and comparisons.",
+        "pitfall": "If the target exceeds every element, the answer is the array length. Include that position in the initial bounds, but never read it as an array index.",
+        "reviewQuestion": "Why do you keep the midpoint as a candidate when its value is greater than the target?"
     }
 }
